@@ -1,0 +1,454 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NyelvKert Unit Packet",
+  "description": "A single user-curated playable unit packet for safe import into curriculum/hungarian.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "unit_number",
+    "number",
+    "cefr_level",
+    "title",
+    "title_hu",
+    "title_en",
+    "description",
+    "grammar_focus",
+    "grammar_concepts",
+    "grammar_outcome",
+    "outcome",
+    "vocabulary_theme",
+    "vocabulary_frame",
+    "functional_vocabulary_frame",
+    "target_lemma_count",
+    "status",
+    "placeholder",
+    "content_source",
+    "proper_name_examples",
+    "unlock_requirements",
+    "all_lessons_available",
+    "unit_test_locked_until_ready",
+    "unit_test_lesson_id",
+    "unit_test_unlock_requirements",
+    "lessons",
+    "unit_vocabulary",
+    "unit_test"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "unit_number": { "type": "integer", "minimum": 1 },
+    "number": { "type": "integer", "minimum": 1 },
+    "cefr_level": { "enum": ["A1", "A2", "B1", "B2"] },
+    "title": { "type": "string" },
+    "title_hu": { "type": "string" },
+    "title_en": { "type": "string" },
+    "description": { "type": "string" },
+    "grammar_focus": { "type": "array", "items": { "type": "string" } },
+    "grammar_concepts": { "type": "array", "items": { "type": "string" } },
+    "grammar_outcome": { "type": "string" },
+    "outcome": { "type": "string" },
+    "vocabulary_theme": { "type": "string" },
+    "vocabulary_frame": { "type": "string" },
+    "functional_vocabulary_frame": { "type": "string" },
+    "target_lemma_count": { "type": "integer", "minimum": 1 },
+    "status": { "const": "draft_playable" },
+    "placeholder": { "const": false },
+    "content_source": { "const": "user_curated" },
+    "proper_name_examples": { "type": "array", "items": { "type": "string" } },
+    "unlock_requirements": { "type": "object" },
+    "all_lessons_available": { "const": true },
+    "unit_test_locked_until_ready": { "const": true },
+    "unit_test_lesson_id": { "type": "string" },
+    "unit_test_unlock_requirements": { "type": "object" },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": { "$ref": "#/$defs/lesson" }
+    },
+    "unit_vocabulary": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/vocabulary_item" }
+    },
+    "unit_test": { "$ref": "#/$defs/unit_test" }
+  },
+  "$defs": {
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "unit_id",
+        "lesson_number",
+        "sequence_order",
+        "title",
+        "lesson_type",
+        "summary",
+        "available_when_unit_unlocked",
+        "required_for_unit_test",
+        "affects_progression",
+        "placeholder",
+        "grammar_explanation",
+        "grammar_blocks",
+        "grammar_examples",
+        "mini_check",
+        "vocabulary",
+        "reading_items",
+        "listening_items",
+        "writing_prompts",
+        "speaking_prompts",
+        "quiz"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "unit_id": { "type": "string" },
+        "lesson_number": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "sequence_order": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "title": { "type": "string" },
+        "lesson_type": {
+          "enum": [
+            "grammar",
+            "vocabulary",
+            "reading",
+            "listening",
+            "writing",
+            "speaking",
+            "mixed_review"
+          ]
+        },
+        "summary": { "type": "string" },
+        "available_when_unit_unlocked": { "const": true },
+        "required_for_unit_test": { "type": "boolean" },
+        "affects_progression": { "type": "boolean" },
+        "placeholder": { "const": false },
+        "grammar_explanation": { "type": "string" },
+        "grammar_blocks": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "grammar_examples": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/grammar_example" }
+        },
+        "mini_check": {
+          "type": ["object", "null"]
+        },
+        "vocabulary": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/vocabulary_item" }
+        },
+        "reading_items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/reading_item" }
+        },
+        "listening_items": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/listening_item" }
+        },
+        "writing_prompts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/writing_prompt" }
+        },
+        "speaking_prompts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/speaking_prompt" }
+        },
+        "quiz": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/question" }
+        }
+      }
+    },
+    "unit_test": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "lesson_number",
+        "lesson_type",
+        "title",
+        "summary",
+        "passing_score",
+        "target_question_count",
+        "actual_question_count",
+        "difficulty_target",
+        "placeholder",
+        "status",
+        "questions",
+        "writing_prompts",
+        "speaking_prompts"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "lesson_number": { "const": 8 },
+        "lesson_type": { "const": "unit_test" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "passing_score": { "const": 90 },
+        "target_question_count": { "const": 25 },
+        "actual_question_count": { "type": "integer", "minimum": 0 },
+        "difficulty_target": { "const": 8 },
+        "placeholder": { "const": false },
+        "status": { "const": "draft_playable" },
+        "questions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/question" }
+        },
+        "writing_prompts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/writing_prompt" }
+        },
+        "speaking_prompts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/speaking_prompt" }
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prompt"],
+      "properties": {
+        "id": { "type": "string" },
+        "question_type": {
+          "enum": [
+            "multiple_choice",
+            "true_false",
+            "short_answer",
+            "fill_blank",
+            "matching",
+            "error_correction",
+            "guided_production",
+            "mini_writing"
+          ]
+        },
+        "type": {
+          "enum": [
+            "multiple_choice",
+            "true_false",
+            "short_answer",
+            "fill_blank",
+            "matching",
+            "error_correction",
+            "guided_production",
+            "mini_writing"
+          ]
+        },
+        "prompt": { "type": "string" },
+        "choices": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "correct_answer": { "type": ["string", "number", "boolean", "array", "object", "null"] },
+        "answer": { "type": ["string", "number", "boolean", "array", "object", "null"] },
+        "accepted_answers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "explanation": { "type": "string" },
+        "skill": { "type": "string" },
+        "grammar_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "vocab_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "difficulty": { "type": "integer", "minimum": 1 },
+        "points": { "type": "number", "minimum": 0 },
+        "grading_notes": { "type": "string" }
+      }
+    },
+    "writing_prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "prompt",
+        "production_language",
+        "show_answer_before_attempt"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "prompt_type": { "type": "string" },
+        "grading_mode": { "type": "string" },
+        "prompt": { "type": "string" },
+        "prompt_en": { "type": "string" },
+        "student_instruction": { "type": "string" },
+        "production_language": { "const": "hu" },
+        "target_length": { "type": ["string", "integer"] },
+        "expected_grammar_focus": { "type": "string" },
+        "expected_vocabulary": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "vocabulary_focus": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "required_grammar": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "required_vocabulary": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "accepted_answers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "expected_outputs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "ai_grading_rubric": { "type": "string" },
+        "grammar_feedback_guidance": { "type": "string" },
+        "spelling_feedback_guidance": { "type": "string" },
+        "rubric_notes": { "type": "string" },
+        "cefr_level": { "type": "string" },
+        "pass_threshold": { "type": "number", "minimum": 0 },
+        "challenge_option": { "type": "string" },
+        "show_answer_before_attempt": { "const": false }
+      }
+    },
+    "speaking_prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "prompt",
+        "raw_audio_upload_allowed"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "speaking_mode": { "type": "string" },
+        "prompt": { "type": "string" },
+        "prompt_en": { "type": "string" },
+        "student_instruction": { "type": "string" },
+        "target_text": { "type": "string" },
+        "target_text_hu": { "type": "string" },
+        "accepted_answers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "acceptable_variants": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "target_speaking_time_seconds": { "type": "number", "minimum": 0 },
+        "required_grammar": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "required_vocabulary": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pronunciation_focus": { "type": "string" },
+        "transcription_hint": { "type": "string" },
+        "feedback_notes": { "type": "string" },
+        "grammar_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "vocab_tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "passing_score": { "type": "number", "minimum": 0 },
+        "pass_threshold": { "type": "number", "minimum": 0 },
+        "raw_audio_upload_allowed": { "type": "boolean" }
+      }
+    },
+    "vocabulary_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "unit_id",
+        "lesson_id",
+        "batch_id",
+        "lemma",
+        "part_of_speech"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "unit_id": { "type": "string" },
+        "lesson_id": { "type": "string" },
+        "batch_id": { "type": "string" },
+        "lemma": { "type": "string" },
+        "display_form": { "type": "string" },
+        "hungarian": { "type": "string" },
+        "part_of_speech": { "type": "string" },
+        "english": { "type": "string" },
+        "english_gloss": { "type": "string" },
+        "functional_role": { "type": "string" },
+        "example_hungarian": { "type": "string" },
+        "example_english": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "status": { "type": "string" },
+        "notes": { "type": "string" },
+        "human_review": { "type": "boolean" }
+      }
+    },
+    "reading_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "text_hu", "questions"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "format": { "type": "string" },
+        "text_hu": { "type": "string" },
+        "text_en": { "type": ["string", "null"] },
+        "target_vocab_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "questions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/question" }
+        }
+      }
+    },
+    "listening_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "script_hu", "tts_ready", "questions"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "audio_format": { "type": "string" },
+        "approx_duration_seconds": { "type": "number", "minimum": 0 },
+        "speaker_labels": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "script_hu": { "type": "string" },
+        "tts_ready": { "const": true },
+        "audio_file": { "type": ["string", "null"] },
+        "pronunciation_focus": { "type": "string" },
+        "questions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/question" }
+        }
+      }
+    },
+    "grammar_example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hungarian", "english"],
+      "properties": {
+        "hungarian": { "type": "string" },
+        "english": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

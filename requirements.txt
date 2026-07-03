@@ -1,0 +1,7 @@
+customtkinter
+keyring
+openai
+google-genai
+python-dotenv
+rapidfuzz
+Pillow

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NyelvKert Course Spine",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "course_id",
+    "language",
+    "target_language",
+    "total_units",
+    "total_target_lemmas",
+    "default_unit_test",
+    "units"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "course_id": { "type": "string" },
+    "language": { "type": "string" },
+    "target_language": { "type": "string" },
+    "description": { "type": "string" },
+    "playable_curriculum": { "type": "string" },
+    "levels": { "type": "object" },
+    "total_units": { "type": "integer", "const": 168 },
+    "total_target_lemmas": { "type": "integer", "const": 5000 },
+    "normal_unit_structure": {
+      "type": "object",
+      "properties": {
+        "lesson_count": { "type": "integer", "const": 8 },
+        "lesson_sequence": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": { "type": "string" }
+        },
+        "all_lessons_available": { "type": "boolean" },
+        "unit_test_locked_until_ready": { "type": "boolean" },
+        "vocabulary_batches": { "type": "integer", "minimum": 4 },
+        "grammar_sections_range": { "type": "array", "minItems": 2, "maxItems": 2 },
+        "reading_activities_range": { "type": "array", "minItems": 2, "maxItems": 2 },
+        "listening_activities_range": { "type": "array", "minItems": 2, "maxItems": 2 },
+        "writing_prompts_range": { "type": "array", "minItems": 2, "maxItems": 2 },
+        "speaking_prompts_range": { "type": "array", "minItems": 2, "maxItems": 2 }
+      }
+    },
+    "default_unit_test": {
+      "type": "object",
+      "required": ["target_question_count", "passing_score", "difficulty_target"],
+      "properties": {
+        "target_question_count": { "type": "integer", "const": 25 },
+        "passing_score": { "type": "number", "const": 90 },
+        "difficulty_target": { "type": "integer", "const": 8 }
+      }
+    },
+    "units": {
+      "type": "array",
+      "minItems": 168,
+      "maxItems": 168,
+      "items": {
+        "type": "object",
+        "required": [
+          "course_id",
+          "language",
+          "cefr_level",
+          "unit_number",
+          "unit_id",
+          "title",
+          "unit_type",
+          "spine_id",
+          "grammar_concept_1",
+          "grammar_concept_2",
+          "grammar_outcome",
+          "target_lemma_count",
+          "functional_vocabulary_frame",
+          "estimated_difficulty",
+          "unit_test_target_question_count",
+          "unit_test_passing_score",
+          "unit_test_difficulty_target",
+          "status",
+          "content_completeness"
+        ],
+        "properties": {
+          "cefr_level": { "enum": ["A1", "A2", "B1", "B2"] },
+          "unit_number": { "type": "integer", "minimum": 1, "maximum": 168 },
+          "unit_type": { "enum": ["grammar", "mission"] },
+          "spine_id": { "type": "string" },
+          "learner_role": { "type": "string" },
+          "target_lemma_count": { "type": "integer", "minimum": 1 },
+          "unit_test_target_question_count": { "type": "integer", "const": 25 },
+          "unit_test_passing_score": { "type": "number", "const": 90 },
+          "unit_test_difficulty_target": { "type": "integer", "const": 8 },
+          "status": { "enum": ["planned", "placeholder", "draft", "draft_playable", "ready"] },
+          "content_completeness": { "type": "object" }
+        }
+      }
+    }
+  }
+}
