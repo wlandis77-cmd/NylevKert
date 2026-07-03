@@ -1,0 +1,96 @@
+# =========================
+# NyelvKert .gitignore
+# =========================
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build / packaging outputs
+build/
+dist/
+installer_output/
+release/
+releases/
+*.spec
+*.exe
+*.msi
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+# PyInstaller / installer leftovers
+*.manifest
+*.log
+*.tmp
+*.bak
+
+# Runtime / private local app data
+data/
+diagnostics/
+backups/
+logs/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+
+# Secrets / API keys / local config
+.env
+.env.*
+local_secrets.json
+secrets.json
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+token.json
+
+# Source download / raw generation folders
+data_sources/
+
+# Audio / generated runtime cache
+app/assets/audio_cache/
+audio_cache/
+recordings/
+transcripts/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Windows shortcuts and local helper artifacts
+*.lnk
+
+# Temporary files
+tmp/
+temp/
+*.tmp
